@@ -25,7 +25,7 @@ def render(size="mac", palette="glacier", azim=225, elev=20, path=None, pts=None
     pts = trail() if pts is None else pts
     c = Canvas(size, palette)
     u, v = project(pts, azim=azim, elev=elev)
-    box = None if c.portrait else (0.33, 0.30, 0.67, 0.80)
+    box = (0.33, 0.30, 0.67, 0.80) if c.wide else None
     px, py = c.fit(u, v, box)
     c.glow_lines(px, py, width=0.9)
     c.labels("Aizawa attractor", "Chaotic dynamical system, studied by Aizawa, 1990s", EQUATION)

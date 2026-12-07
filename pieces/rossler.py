@@ -26,7 +26,7 @@ def render(size="mac", palette="ember", azim=30, elev=28, path=None, pts=None):
     pts = trail() if pts is None else pts
     c = Canvas(size, palette)
     u, v = project(pts, azim=azim, elev=elev)
-    box = None if c.portrait else (0.28, 0.22, 0.72, 0.86)
+    box = (0.28, 0.22, 0.72, 0.86) if c.wide else None
     px, py = c.fit(u, v, box)
     c.glow_lines(px, py, width=0.9)
     c.labels("Rössler attractor", "One nonlinear term, stretched and folded · Rössler, 1976", EQUATION)

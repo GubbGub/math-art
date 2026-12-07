@@ -26,7 +26,7 @@ def render(size="mac", palette="indigo", azim=-60, elev=12, path=None, pts=None)
     pts = trail() if pts is None else pts
     c = Canvas(size, palette)
     u, v = project(pts, azim=azim, elev=elev)
-    box = None if c.portrait else (0.26, 0.24, 0.74, 0.84)
+    box = (0.26, 0.24, 0.74, 0.84) if c.wide else None
     px, py = c.fit(u, v, box, rotate=c.portrait)   # on a phone, stand the wings up
     c.glow_lines(px, py, width=0.9)
     c.labels("Lorenz attractor", "Convection, simplified until it became chaos · Lorenz, 1963", EQUATION)

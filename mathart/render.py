@@ -23,6 +23,9 @@ SIZES = {
     "phone":      (1290, 2796),
     "video":      (1920, 1080),
     "square":     (2048, 2048),
+    # prints, at 300 dpi
+    "print-square": (4800, 4800),  # 16 x 16 in
+    "print-poster": (3600, 5400),  # 12 x 18 in, the 2:3 poster ratio (also fits 24 x 36)
 }
 DPI = 100
 
@@ -62,6 +65,7 @@ class Canvas:
     def __init__(self, size="mac", palette="glacier"):
         self.W, self.H = SIZES[size] if isinstance(size, str) else size
         self.portrait = self.H > self.W
+        self.wide = self.W / self.H > 1.3              # a screen, not a square or a print
         self.palette = PALETTES[palette]
         self.cmap = colormap(palette)
         # s: how big a "pixel" of design is here, relative to the 2560-wide Mac wallpaper
@@ -86,7 +90,9 @@ class Canvas:
         if rotate:
             u, v = -v, u
         if box is None:
-            box = (0.12, 0.30, 0.88, 0.80) if self.portrait else (0.18, 0.18, 0.82, 0.88)
+            box = ((0.12, 0.30, 0.88, 0.80) if self.portrait else
+                   (0.18, 0.18, 0.82, 0.88) if self.wide else
+                   (0.14, 0.24, 0.86, 0.90))           # square: leave a band for the labels
         x0, y0, x1, y1 = box[0] * self.W, box[1] * self.H, box[2] * self.W, box[3] * self.H
         k = min((x1 - x0) / np.ptp(u), (y1 - y0) / np.ptp(v))
         cu, cv = (u.max() + u.min()) / 2, (v.max() + v.min()) / 2

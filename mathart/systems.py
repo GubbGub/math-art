@@ -1,11 +1,11 @@
 """
 The math. Two kinds of system live here:
 
-FLOWS  (Lorenz, Rossler, Aizawa) are differential equations: they say how fast
+FLOWS  (Lorenz, Rossler, Aizawa, Thomas, Halvorsen, Dadras) are differential equations: they say how fast
        a point is moving at every moment. We follow one point forward in tiny
        time steps with RK4 and get a single long, smooth trail.
 
-MAPS   (Clifford, de Jong) jump straight from one point to the next.
+MAPS   (Clifford, de Jong, logistic) jump straight from one point to the next.
        We start thousands of points at once and iterate them all together,
        then count where they land. The counts become a brightness image.
 """
@@ -25,6 +25,27 @@ def aizawa(x, y, z, a=0.95, b=0.7, c=0.6, d=3.5, e=0.25, f=0.1):
     return ((z - b) * x - d * y,
             d * x + (z - b) * y,
             c + a * z - z ** 3 / 3 - (x * x + y * y) * (1 + e * z) + f * z * x ** 3)
+
+
+def thomas(x, y, z, b=0.208186):
+    """Thomas (1999): the same rule on every axis, just rotated, so the shape is
+    symmetric under swapping x -> y -> z. b is a friction term; lower it and the
+    motion gets wilder (at b = 0 it becomes a random walk with no friction at all)."""
+    return np.sin(y) - b * x, np.sin(z) - b * y, np.sin(x) - b * z
+
+
+def halvorsen(x, y, z, a=1.89):
+    """Halvorsen: also cyclically symmetric, but with squares instead of sines.
+    It folds into three linked lobes, one per axis."""
+    return (-a * x - 4 * y - 4 * z - y * y,
+            -a * y - 4 * z - 4 * x - z * z,
+            -a * z - 4 * x - 4 * y - x * x)
+
+
+def dadras(x, y, z, a=3.0, b=2.7, c=1.7, d=2.0, e=9.0):
+    """Dadras-Momeni (2009): a two-scroll attractor that looks like two
+    interlocking wings seen edge-on."""
+    return y - a * x + b * y * z, c * y - x * z + z, d * x * y - e * z
 
 
 def integrate(f, start, dt, steps, burn_in=0, **params):
@@ -57,6 +78,24 @@ def clifford(x, y, a, b, c, d):
 
 def de_jong(x, y, a, b, c, d):
     return np.sin(a * y) - np.cos(b * x), np.sin(c * x) - np.cos(d * y)
+
+
+def logistic_bifurcation(r_min=2.8, r_max=4.0, columns=8000, seeds=8, steps=400, burn_in=1000, rng=0):
+    """The logistic map x' = r x (1 - x), run for every r across a range at once.
+
+    LEARN: for each r we throw away the first `burn_in` steps (the transient) and
+    keep the rest, which is wherever x settles. Plot those against r and you get
+    the bifurcation diagram: one value, then 2, 4, 8... then chaos."""
+    g = np.random.default_rng(rng)
+    r = np.repeat(np.linspace(r_min, r_max, columns), seeds)
+    x = g.uniform(0.05, 0.95, r.size)
+    for _ in range(burn_in):
+        x = r * x * (1 - x)
+    xs = np.empty((steps, r.size))
+    for i in range(steps):
+        x = r * x * (1 - x)
+        xs[i] = x
+    return np.broadcast_to(r, xs.shape).ravel(), xs.ravel()
 
 
 def iterate_map(f, params, seeds=200_000, steps=60, burn_in=20, rng=0):

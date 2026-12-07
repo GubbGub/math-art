@@ -31,7 +31,7 @@ def points():
 def render(size="mac", palette="indigo", path=None, pts=None):
     x, y = points() if pts is None else pts
     c = Canvas(size, palette)
-    box = None if c.portrait else (0.30, 0.20, 0.70, 0.88)
+    box = (0.30, 0.20, 0.70, 0.88) if c.wide else None
     px, py = c.fit(x, y, box)
     c.density(px, py, gamma=0.55)
     c.labels("Peter de Jong attractor",
