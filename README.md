@@ -4,107 +4,127 @@ A collection of generative artworks built from mathematical systems, dynamical e
 
 This project explores the beauty of chaos, flow fields, attractors, and emergent structure through code. Each piece starts from a mathematical model and is rendered into an image or animation that feels both scientific and artistic.
 
-## Featured works
+![Lorenz attractor](gallery/lorenz.png)
 
-### Aizawa attractor wallpaper
+## Gallery
 
-The current piece in the repository is an Aizawa attractor rendered as a dark blue, high-contrast wallpaper.
+### Attractors
 
-- `aizawa_wallpaper.py` — generates the visualization
-- `aizawa_wallpaper.png` — standard export
-- `aizawa_wallpaper_retina.png` — higher-resolution export
+| | |
+|---|---|
+| ![Lorenz](gallery/lorenz.png) | ![Rössler](gallery/rossler.png) |
+| **Lorenz attractor** (1963). Edward Lorenz found it while simplifying a model of air convection. Two starting points that are almost the same drift apart quickly: the "butterfly effect". | **Rössler attractor** (1976). Built to be about as simple as a chaotic flow can be: only one nonlinear term. The point spirals outward, gets flung up, and folds back in. |
+| ![Aizawa](aizawa_wallpaper.png) | ![Clifford](clifford_wallpaper.png) |
+| **Aizawa attractor**. The original piece: a dense, ribbon-like structure in glacier blue. | **Clifford attractor**. A map rather than a flow, plotted point by point into a neon, floral structure. |
 
-The system is defined by a set of chaotic differential equations and plotted in 3D, creating a dense ribbon-like structure that resembles a glowing orbital sketch.
+### Palettes
 
-### Clifford attractor wallpaper
+The same Peter de Jong attractor in every palette in [`mathart/palettes.py`](mathart/palettes.py). The math never changes; only the color does.
 
-A second piece in the collection uses the Clifford attractor system, producing a denser and more floral, neon-like structure with a darker palette and vividly saturated tones.
+![de Jong in seven palettes](gallery/de_jong_palettes.png)
 
-- `clifford_attractor.py` — generates the visualization
-- `clifford_wallpaper.png` — standard export
-- `clifford_wallpaper_retina.png` — higher-resolution export
+Full-size versions are in [`gallery/palettes/`](gallery/palettes/).
 
-The Clifford attractor is governed by a nonlinear pair of equations that create intricate looping patterns and a rich sense of motion even in a static render.
+### Animated loops
 
-## Why this project exists
+Both loops are seamless: the last frame leads straight back into the first.
 
-These artworks sit at the intersection of:
+| [![Lorenz orbit](loops/lorenz_orbit_poster.jpg)](loops/lorenz_orbit.mp4) | [![Clifford morph](loops/clifford_morph_poster.jpg)](loops/clifford_morph.mp4) |
+|---|---|
+| **[Lorenz orbit](loops/lorenz_orbit.mp4)**. The camera circles the attractor once, 360° in 12 seconds. | **[Clifford morph](loops/clifford_morph.mp4)**. Parameters *a* and *b* travel around a small circle and return to the start, so the shape keeps reshaping itself. |
 
-- nonlinear dynamics
-- chaotic systems
-- geometry
-- computational aesthetics
-- visual experimentation
+### Parameter studies
 
-The goal is not just to produce pretty outputs, but to study how mathematical rules create forms, motion, and texture that feel alive.
+Same equations, different numbers.
+
+![Lorenz rho study](gallery/studies/lorenz_rho.png)
+
+**Lorenz, as ρ increases.** At ρ = 14 every trajectory spirals in and comes to rest. At ρ = 28 it's chaos. At ρ = 99.96 and ρ = 160, order comes back as loops that repeat exactly.
+
+![Clifford parameter grid](gallery/studies/clifford_grid.png)
+
+**Clifford, across a grid of (a, b).** Small steps in the parameters can turn a full, cloudy shape into a few thin threads.
+
+### Wallpapers
+
+Ready-to-use wallpapers in [`wallpapers/`](wallpapers/), one folder per piece (Aizawa, Lorenz, Rössler, de Jong):
+
+| File | Size | For |
+|---|---|---|
+| `mac-retina.png` | 5120 × 3328 | MacBook, same shape as the original Aizawa wallpaper |
+| `4k.png` | 3840 × 2160 | most desktop monitors |
+| `phone.png` | 1290 × 2796 | iPhone, with the art kept clear of the clock and the home bar |
+
+## How it works
+
+There are two kinds of system here, drawn in two different ways.
+
+**Flows** (Lorenz, Rössler, Aizawa) are differential equations: they say how fast a point is moving at every moment. One point is followed forward in tiny time steps with 4th-order Runge–Kutta, and its path is drawn as a single glowing line that runs from dark to bright.
+
+**Maps** (Clifford, de Jong) jump straight from one point to the next. Hundreds of thousands of points are started at once and iterated together, then the image counts how many land on each pixel. A log scale keeps the faint outer wisps visible next to the crowded core, like a long-exposure photo.
 
 ## Project structure
 
 ```text
 math-art/
-├── README.md
-├── .gitignore
-├── aizawa_wallpaper.py
-├── aizawa_wallpaper.png
-├── aizawa_wallpaper_retina.png
-├── clifford_attractor.py
-├── clifford_wallpaper.png
-├── clifford_wallpaper_retina.png
-└── future pieces...
+├── mathart/                  the shared toolkit
+│   ├── systems.py            the equations, plus the RK4 integrator and map iteration
+│   ├── render.py             canvas, glow lines, density, labels, export sizes
+│   ├── palettes.py           named palettes and their background gradients
+│   └── video.py              pipes frames into an MP4 with ffmpeg
+├── pieces/                   one script per artwork
+│   ├── lorenz.py, rossler.py, aizawa.py
+│   ├── de_jong_palettes.py
+│   ├── loop_lorenz_orbit.py, loop_clifford_morph.py
+│   └── study_lorenz_rho.py, study_clifford_grid.py
+├── export_wallpapers.py      every piece at every wallpaper size
+├── gallery/                  the rendered images
+├── loops/                    the animated loops (MP4) and their posters
+├── wallpapers/               ready-to-use wallpapers
+├── aizawa_wallpaper.py       the original Aizawa piece
+└── clifford_attractor.py     the original Clifford piece
 ```
 
 ## Setup
 
-Install dependencies:
+Install dependencies (the loops also need [ffmpeg](https://ffmpeg.org/)):
 
 ```bash
-pip install numpy scipy matplotlib
+pip install numpy scipy matplotlib pillow
 ```
 
-Generate the current image:
+Render any piece:
+
+```bash
+python pieces/lorenz.py                 # one wallpaper   -> gallery/lorenz.png
+python pieces/de_jong_palettes.py       # all palettes    -> gallery/palettes/
+python pieces/loop_lorenz_orbit.py      # an animated loop -> loops/lorenz_orbit.mp4
+python pieces/study_lorenz_rho.py       # a parameter study -> gallery/studies/
+python export_wallpapers.py             # every wallpaper at every size
+python export_wallpapers.py lorenz phone   # or just one piece and one size
+```
+
+The original pieces still run on their own:
 
 ```bash
 python aizawa_wallpaper.py
-```
-
-Generate the Clifford attractor image:
-
-```bash
 python clifford_attractor.py
 ```
 
-## Can we make these animated?
+Text uses the Inter font when it's installed and falls back to the default font when it isn't.
 
-Yes — absolutely.
+## Adding a new piece
 
-These kinds of systems are especially well-suited to animation because they evolve over time. The most natural approach is to render a sequence of frames while the system or camera moves through the attractor, then combine them into a video.
+1. Add the equations to `mathart/systems.py`.
+2. Copy `pieces/lorenz.py` (for a flow) or `pieces/de_jong_palettes.py` (for a map), and swap in the new system, title and equation.
+3. Add it to `PIECES` in `export_wallpapers.py` to get every wallpaper size.
 
-A few ideas:
+## Ideas for what's next
 
-- rotate the 3D camera slowly around the attractor
-- increase the number of plotted points over time
-- fade the trail length in and out
-- animate parameter changes to morph between shapes
-- accumulate multiple passes for a glowing, cinematic effect
-
-For example, a script could:
-
-1. simulate the system over a time window
-2. plot a subset of the trajectory for each frame
-3. save each frame as an image
-4. stitch them together with `ffmpeg` or Python video tools
-
-This would turn a static wallpaper into a looping generative motion study.
-
-## Future direction
-
-This repo is intended to grow into a small collection of different systems and visual styles, including:
-
-- Lorenz and Rossler attractors
-- strange attractors with different color palettes
-- animated loops
-- wallpaper exports
-- abstract parameter studies
+- Thomas, Halvorsen and Dadras attractors
+- a slow "drawing" animation where the trail grows from a single point
+- a bifurcation diagram for the logistic map
+- prints: square and poster-ratio exports
 
 ## License
 

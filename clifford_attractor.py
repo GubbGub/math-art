@@ -85,8 +85,9 @@ def main():
         alpha=0.5,
     )
 
-    plt.savefig("clifford_wallpaper.png", dpi=320, pad_inches=0)
-    plt.savefig("clifford_wallpaper_retina.png", dpi=640, pad_inches=0)
+    # 2560 x 1664 and 5120 x 3328, the same sizes as the Aizawa wallpaper
+    plt.savefig("clifford_wallpaper.png", dpi=160, pad_inches=0)
+    plt.savefig("clifford_wallpaper_retina.png", dpi=320, pad_inches=0)
     print("Clifford attractor wallpaper generated successfully.")
 
 
