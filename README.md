@@ -15,7 +15,7 @@ This project explores the beauty of chaos, flow fields, attractors, and emergent
 | ![Lorenz](gallery/lorenz.png) | ![Rössler](gallery/rossler.png) |
 | **Lorenz attractor** (1963). Edward Lorenz found it while simplifying a model of air convection. Two starting points that are almost the same drift apart quickly: the "butterfly effect". | **Rössler attractor** (1976). Built to be about as simple as a chaotic flow can be: only one nonlinear term. The point spirals outward, gets flung up, and folds back in. |
 | ![Aizawa](aizawa_wallpaper.png) | ![Clifford](clifford_wallpaper.png) |
-| **Aizawa attractor**. The original piece: a dense, ribbon-like structure in glacier blue. | **Clifford attractor**. A map rather than a flow, plotted point by point into a neon, floral structure. |
+| **Aizawa attractor**. The original piece: a dense, ribbon-like structure in glacier blue. The usual name is probably a mix-up: the equations [aren't in Yoji Aizawa's papers](https://arxiv.org/abs/1905.08828), and they're a version of a system William Langford introduced in 1984 to study how a torus breaks down into chaos. | **Clifford attractor**. A map rather than a flow, plotted point by point into a neon, floral structure. |
 | ![Thomas](gallery/thomas.png) | ![Halvorsen](gallery/halvorsen.png) |
 | **Thomas attractor** (1999). The same rule on every axis, only rotated. Seen straight down its diagonal, the symmetry shows as a six-armed pinwheel. *b* is friction; at *b* = 0.18 the point never settles. | **Halvorsen attractor**. Also symmetric across the three axes, but built from squares instead of sines. It folds into a three-lobed knot, one lobe per axis. |
 | ![Dadras](gallery/dadras.png) | |

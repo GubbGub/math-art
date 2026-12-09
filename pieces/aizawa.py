@@ -5,6 +5,11 @@ Same equations, parameters and colors as the original aizawa_wallpaper.py in the
 repo root, but drawn in one pass instead of 150,000 separate line segments.
 That makes it fast enough to export at every wallpaper size.
 
+About the name: "Aizawa attractor" is the common name, but the equations don't
+appear in Yoji Aizawa's papers (Fleurantin and Mireles James, 2020,
+arXiv:1905.08828). They're a version of a system William Langford introduced in
+1984 to study how a torus breaks down into chaos, so the label credits Langford.
+
 Run:  python pieces/aizawa.py            (writes gallery/aizawa.png)
 """
 import sys, pathlib
@@ -28,7 +33,7 @@ def render(size="mac", palette="glacier", azim=225, elev=20, path=None, pts=None
     box = (0.33, 0.30, 0.67, 0.80) if c.wide else None
     px, py = c.fit(u, v, box)
     c.glow_lines(px, py, width=0.9)
-    c.labels("Aizawa attractor", "Chaotic dynamical system, studied by Aizawa, 1990s", EQUATION)
+    c.labels("Aizawa attractor", "A torus breaking into chaos · after Langford, 1984", EQUATION)
     return c.save(path or ROOT / "gallery" / f"aizawa{'' if size == 'mac' else '_' + size}.png")
 
 

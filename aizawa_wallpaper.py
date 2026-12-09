@@ -89,7 +89,7 @@ label_alpha = 0.55
 
 fig.text(0.06, 0.11, "AIZAWA ATTRACTOR", fontsize=14, color=label_color,
          alpha=label_alpha, fontproperties=inter_semibold)
-fig.text(0.06, 0.08, "Chaotic dynamical system — studied by Aizawa, 1990s",
+fig.text(0.06, 0.08, "A torus breaking into chaos · after Langford, 1984",
          fontsize=10, color=label_color, alpha=label_alpha - 0.1, fontproperties=inter_semibold)
 
 eq_text = r"$\dot{z} = c + az - \frac{z^3}{3} - (x^2+y^2)(1+ez) + fzx^3$"

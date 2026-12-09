@@ -22,6 +22,8 @@ def rossler(x, y, z, a=0.2, b=0.2, c=5.7):
 
 
 def aizawa(x, y, z, a=0.95, b=0.7, c=0.6, d=3.5, e=0.25, f=0.1):
+    """Usually called the Aizawa attractor, but it's a version of the system
+    William Langford introduced in 1984; the equations aren't in Aizawa's papers."""
     return ((z - b) * x - d * y,
             d * x + (z - b) * y,
             c + a * z - z ** 3 / 3 - (x * x + y * y) * (1 + e * z) + f * z * x ** 3)
